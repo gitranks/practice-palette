@@ -4,8 +4,9 @@ import { it } from 'node:test';
 import { run } from '../src/cli.ts';
 import { hexOf } from '../src/palette.ts';
 
-it('shows a color by its name', () => {
+it('shows a color by its name, and says when there is none', () => {
   assert.deepEqual(run(['show', 'blue-8']), { code: 0, out: `blue-8 ${hexOf('blue-8')}` });
+  assert.deepEqual(run(['show', 'nosuch']), { code: 2, out: 'There is no color "nosuch"' });
 });
 
 it('names the closest color', () => {

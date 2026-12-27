@@ -20,7 +20,8 @@ const colorOf = (text: string): Rgb => parseHex(hexOf(text) ?? text);
 
 function show([name]: string[]): Answer {
   const hex = hexOf(name);
-  return { code: 0, out: hex ? `${name} ${hex}` : `There is no color "${name}"` };
+  if (!hex) return { code: 2, out: `There is no color "${name}"` };
+  return { code: 0, out: `${name} ${hex}` };
 }
 
 function theme([name]: string[]): Answer {
