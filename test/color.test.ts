@@ -9,8 +9,12 @@ describe('parseHex', () => {
     assert.deepEqual(parseHex('#FFFFFF'), [255, 255, 255]);
   });
 
+  it('doubles each digit of a short hex color', () => {
+    assert.deepEqual(parseHex('#aBc'), parseHex('#aabbcc'));
+  });
+
   it('refuses what is no color', () => {
-    for (const text of ['', '1f6feb', '#1f6fe', '#1f6febff', '#gggggg']) {
+    for (const text of ['', 'abc', '#ab', '#abcd', '#ggg', '1f6feb', '#1f6fe', '#1f6febff', '#gggggg']) {
       assert.throws(() => parseHex(text), ColorError, text);
     }
   });

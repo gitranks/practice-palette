@@ -6,11 +6,12 @@ export class ColorError extends Error {
   override readonly name = 'ColorError';
 }
 
-const HEX = /^#[0-9a-f]{6}$/i;
+const HEX = /^#(?:[0-9a-f]{3}){1,2}$/i;
 
-/** Reads a color written as `#rrggbb`, in any case. */
+/** Reads a color written as `#rgb` or `#rrggbb`, in any case. */
 export function parseHex(text: string): Rgb {
   if (!HEX.test(text)) throw new ColorError(`"${text}" is not a color such as #1f6feb`);
+  if (text.length === 4) text = text.replace(/[0-9a-f]/gi, '$&$&');
   const part = (at: number) => Number.parseInt(text.slice(at, at + 2), 16);
   return [part(1), part(3), part(5)];
 }
