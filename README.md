@@ -33,10 +33,13 @@ A color is a name of the palette or a hex color, `#rgb` or `#rrggbb`. The exit c
 From code:
 
 ```ts
-import { hexOf, nearest, parseHex } from './src/index.ts';
+import { families, hexOf, nearest, parseHex, shades } from './src/index.ts';
 
 hexOf('blue-8'); // '#2760b4', or null for a name that is not there
 nearest(parseHex('#1f6feb')); // 'blue-7'
+families(); // ['rose', 'red', 'coral', …], the names of the 25 families in the order of the table
+shades('blue'); // ['blue-1', …, 'blue-12'], the 12 names of a family from the lightest to the darkest
+shades('nosuch'); // [], an empty list and not an error, for a family that is not there
 ```
 
 The colors are in `src/names.ts`, from `blue-1`, the lightest blue, to `blue-12`, the darkest.
