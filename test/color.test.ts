@@ -9,8 +9,13 @@ describe('parseHex', () => {
     assert.deepEqual(parseHex('#FFFFFF'), [255, 255, 255]);
   });
 
+  it('reads three-digit colors like their six-digit equivalents', () => {
+    assert.deepEqual(parseHex('#abc'), [170, 187, 204]);
+    assert.deepEqual(parseHex('#AbC'), parseHex('#aAbBcC'));
+  });
+
   it('refuses what is no color', () => {
-    for (const text of ['', '1f6feb', '#1f6fe', '#1f6febff', '#gggggg']) {
+    for (const text of ['', 'abc', '1f6feb', '#ab', '#1f6fe', '#abcd', '#1f6febff', '#gggggg']) {
       assert.throws(() => parseHex(text), ColorError, text);
     }
   });
