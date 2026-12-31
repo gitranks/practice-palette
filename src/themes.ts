@@ -11,5 +11,5 @@ export const THEMES: Record<string, Theme> = {
   candy: { background: 'pink-1', text: 'purple-12', accent: 'orchid-8' },
 };
 
-/** The names of the themes. */
-export const themeNames = (): string[] => Object.keys(THEMES);
+/** The names of the themes in alphabetical order. */
+export const themeNames = (): string[] => Object.keys(THEMES).sort();
