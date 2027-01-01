@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
+import pkg from '../package.json' with { type: 'json' };
 import { run } from '../src/cli.ts';
 import { hexOf } from '../src/palette.ts';
 
@@ -25,4 +26,8 @@ it('ends with 2 for a wrong command, a wrong count of words and a text that is n
 
 it('shows the help when nothing is asked', () => {
   assert.match(run([]).out, /^Usage: palette/);
+});
+
+it('prints its version', () => {
+  assert.deepEqual(run(['--version']), { code: 0, out: `palette ${pkg.version}` });
 });

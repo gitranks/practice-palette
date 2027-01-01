@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import pkg from '../package.json' with { type: 'json' };
 import { ColorError, contrast, parseHex, type Rgb } from './color.ts';
 import { hexOf, nearest } from './palette.ts';
 import { themeNames, THEMES } from './themes.ts';
@@ -41,6 +42,7 @@ const COMMANDS: Record<string, { takes: number; run: (words: string[]) => Answer
 /** Runs the command. Answers what to print and the exit code: 0, or 2 when something is wrong. */
 export function run([name = '--help', ...words]: string[]): Answer {
   if (name === '--help') return { code: 0, out: HELP };
+  if (name === '--version') return { code: 0, out: `palette ${pkg.version}` };
   if (!Object.hasOwn(COMMANDS, name)) return { code: 2, out: `There is no command "${name}".\n\n${HELP}` };
   const command = COMMANDS[name];
   if (words.length !== command.takes) return { code: 2, out: `"${name}" takes ${command.takes} words.\n\n${HELP}` };
