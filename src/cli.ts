@@ -43,7 +43,10 @@ export function run([name = '--help', ...words]: string[]): Answer {
   if (name === '--help') return { code: 0, out: HELP };
   if (!Object.hasOwn(COMMANDS, name)) return { code: 2, out: `There is no command "${name}".\n\n${HELP}` };
   const command = COMMANDS[name];
-  if (words.length !== command.takes) return { code: 2, out: `"${name}" takes ${command.takes} words.\n\n${HELP}` };
+  if (words.length !== command.takes) {
+    const count = command.takes === 1 ? '1 word' : `${command.takes} words`;
+    return { code: 2, out: `"${name}" takes ${count}.\n\n${HELP}` };
+  }
   try {
     return command.run(words);
   } catch (error) {

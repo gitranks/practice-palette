@@ -26,3 +26,9 @@ it('ends with 2 for a wrong command, a wrong count of words and a text that is n
 it('shows the help when nothing is asked', () => {
   assert.match(run([]).out, /^Usage: palette/);
 });
+
+it('says "1 word" for a command that takes one, and "words" for any other count', () => {
+  assert.match(run(['show']).out, /^"show" takes 1 word\./);
+  assert.match(run(['contrast', 'blue-8']).out, /^"contrast" takes 2 words\./);
+  assert.match(run(['themes', 'all']).out, /^"themes" takes 0 words\./);
+});
